@@ -1,0 +1,74 @@
+---
+// One service (Detailing or Servicing) on the combined Services page. Copy is each old page's own, unchanged.
+import Photo from '../site/Photo.astro';
+import Arrow from '../site/Arrow.astro';
+interface Props {
+  id: string; kicker: string; h2: string; intro: string; cta: string; boxes: string[]; whyTitle: string; why: string[];
+  photo: string; photoAlt: string; band: { title: string; text: string }; tone?: 'white' | 'mist'; flip?: boolean; wide?: boolean;
+}
+const p = Astro.props;
+const href = `/contact?service=${p.id}`;
+---
+<section id={p.id} class:list={['svb section', { 'on-mist': p.tone === 'mist', 'svb--flip': p.flip }]}>
+  <div class="container">
+    <div class="svb__head">
+      <div>
+        <p class="label label-row svb__k" data-reveal>{p.kicker}</p>
+        <h2 class="display d2" data-reveal>{p.h2}</h2>
+      </div>
+      <p class="lead svb__intro" data-reveal>{p.intro}</p>
+    </div>
+    <ul class="svb__boxes">
+      {p.boxes.map((b, i) => (
+        <li class="svb__box" data-reveal data-reveal-delay={i * 80}><span class="bul svb__bb" aria-hidden="true"></span><h3 class="display svb__bt">{b}</h3></li>
+      ))}
+    </ul>
+    <div class="svb__grid">
+      <figure class:list={['svb__fig photo', { 'svb__fig--wide': p.wide }]} data-reveal><Photo name={p.photo} alt={p.photoAlt} sizes="(max-width: 900px) 100vw, 42vw" /></figure>
+      <div class="svb__why">
+        <h3 class="display d3 svb__h" data-reveal>{p.whyTitle}</h3>
+        <ul class:list={['svb__list', { 'svb__list--2': p.why.length > 6 }]}>
+          {p.why.map((w, i) => (<li data-reveal data-reveal-delay={(i % 6) * 50}><span class="bul" aria-hidden="true"></span><span>{w}</span></li>))}
+        </ul>
+        <div class="svb__close" data-reveal>
+          <p class="statement">{p.band.title}</p>
+          <p class="svb__ct">{p.band.text}</p>
+          <a class="btn" href={href}>{p.cta}<Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .svb { scroll-margin-top: calc(var(--header-h) - 1px); }
+  .svb__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  .svb__k { color: var(--blade); margin-bottom: var(--s-4); }
+  .svb__intro { max-width: 40ch; color: var(--ink-2); justify-self: end; }
+  .svb__boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
+  .svb__box { display: grid; align-content: space-between; gap: var(--s-6); min-height: 168px; padding: var(--s-5); background: var(--mist); border-top: 3px solid var(--blade); border-radius: 0 0 var(--radius) var(--radius); }
+  .on-mist .svb__box { background: var(--white); }
+  .svb__bb { width: 9px; height: 9px; transform: none; }
+  .svb__bt { font-size: var(--fs-display-3); line-height: 1.05; max-width: 13ch; overflow-wrap: break-word; }
+  .svb__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-8); align-items: start; margin-top: var(--s-8); }
+  .svb--flip .svb__fig { order: 2; }
+  .svb--flip .svb__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+  .svb__fig { aspect-ratio: 4 / 5; border-radius: var(--radius); position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+  .svb__fig--wide { aspect-ratio: 1; }
+  .svb__h { max-width: 16ch; }
+  .svb__list { margin-top: var(--s-5); border-top: 1px solid var(--line); }
+  .svb__list--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); border-top: 0; }
+  .svb__list li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: baseline; padding-block: 0.9rem; border-bottom: 1px solid var(--line); font-size: 1.0625rem; }
+  .svb__list--2 li:nth-child(-n + 2) { border-top: 1px solid var(--line); }
+  .svb__close { display: grid; gap: var(--s-3); justify-items: start; margin-top: var(--s-7); }
+  .svb__ct { color: var(--ink-2); max-width: 48ch; }
+  .svb__close .btn { margin-top: var(--s-3); }
+  @media (max-width: 900px) {
+    .svb__head, .svb__grid, .svb--flip .svb__grid { grid-template-columns: minmax(0, 1fr); }
+    .svb__intro { justify-self: start; }
+    .svb__boxes { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-6); }
+    .svb__box { min-height: 0; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--s-3); }
+    .svb__fig, .svb__fig--wide { position: relative; top: 0; aspect-ratio: 16 / 11; order: 0; }
+    .svb__grid { margin-top: var(--s-6); gap: var(--s-6); }
+  }
+  @media (max-width: 640px) { .svb__list--2 { grid-template-columns: minmax(0, 1fr); } .svb__list--2 li:nth-child(2) { border-top: 0; } }
+</style>

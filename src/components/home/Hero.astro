@@ -2,11 +2,17 @@
 import Photo from '../site/Photo.astro';
 import Arrow from '../site/Arrow.astro';
 import { site } from '../../data/site';
+import type { PhotoRef } from '../../data/boats';
+// `photo`: a top picture the owner uploaded in the CRM. The living-water effect is hand-traced for the built-in
+// photo, so it only runs when that photo is showing.
+interface Props { photo?: PhotoRef }
+const { photo } = Astro.props;
 ---
 <section class="hero" data-hero>
   <div class="hero__media">
-    <Photo name="john-helm" alt="John at the helm of a Sea Ray bowrider on the water" priority sizes="100vw" class="hero__img" />
-    <canvas class="hero__water" data-water aria-hidden="true"></canvas>
+    {photo
+      ? <Photo name={photo} alt="Loughside Boat Sales" priority sizes="100vw" class="hero__img hero__img--own" />
+      : <Fragment><Photo name="john-helm" alt="John at the helm of a Sea Ray bowrider on the water" priority sizes="100vw" class="hero__img" /><canvas class="hero__water" data-water aria-hidden="true"></canvas></Fragment>}
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="container hero__in">
@@ -28,6 +34,7 @@ import { site } from '../../data/site';
   .hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: flex-end; color: var(--on-dark); background: var(--navy); overflow: hidden; padding-bottom: clamp(2rem, 1rem + 3vw, 4rem); }
   .hero__media { position: absolute; inset: 0; z-index: -2; }
   .hero__img, .hero__water { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .hero__img--own { object-position: 50% 50%; }
   .hero__water { opacity: 0; transition: opacity 1.2s var(--ease-out); }
   .hero__water.is-on { opacity: 1; }
   .hero__shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -50,6 +57,7 @@ import { site } from '../../data/site';
     .hero { min-height: 0; flex-direction: column; align-items: stretch; padding-top: 0; }
     .hero__media { position: relative; inset: auto; height: 58svh; min-height: 340px; z-index: -2; }
     .hero__img, .hero__water { object-position: 30% 55%; }
+    .hero__img--own { object-position: 50% 50%; }
     .hero__shade { bottom: auto; height: 58svh; min-height: 340px; background: linear-gradient(180deg, rgba(7, 19, 38, 0.55) 0%, rgba(7, 19, 38, 0) 22%, rgba(7, 19, 38, 0) 62%, rgba(11, 28, 50, 1) 100%); }
     .hero__in { margin-top: -4.5rem; gap: var(--s-5); }
     .hero__h { font-size: clamp(1.875rem, 8.4vw, 2.5rem); }

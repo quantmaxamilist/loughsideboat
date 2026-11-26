@@ -5,6 +5,9 @@
 //  - designer notes that were published as copy are dropped ("Servicing box –", "Book a service link",
 //    "3 boxes are stacked and not redable…", "About Loughside Boat Sales box –", "(will get a picture)")
 //  - the homepage's second, near-duplicate "When your selling a boat…" sentence is dropped
+//  - changes the owner asked for on 26 Nov 2026: hero line now ends "in Fermanagh"; "– not time-wasters" dropped;
+//    the brokerage page's four extra text boxes removed; Detailing and Servicing merged into one Services page;
+//    About replaced by Trailers; email is info@loughsideboatsales.co.uk everywhere; the enquiry form names Jonny.
 // Neutral UI microcopy (button labels, form tick-boxes, counts) lives in the components.
 
 export const site = {
@@ -12,10 +15,10 @@ export const site = {
   short: 'Loughside',
   url: 'https://loughsideboatsales.co.uk',
   heroTitle: 'Loughside Boat Sales',
-  intro: 'Independent boat brokerage, detailing and servicing on the Fermanagh loughs.',
+  intro: 'Independent boat brokerage, detailing and servicing in Fermanagh.',
+  footerLine: 'Boat Brokerage and Services in Fermanagh',
   introSub: 'Sail into your next adventure with honest advice and personal service.',
-  // Footer shows Sales@loughsideboatsales.co.uk; the contact page shows info@loughsideboatsales.com (flagged).
-  email: 'Sales@loughsideboatsales.co.uk',
+  email: 'info@loughsideboatsales.co.uk',
   phone: { display: '07745 682988', tel: '+447745682988', who: 'Jonny' },
   phones: [
     { who: 'Jonny', display: '07745 682988', tel: '+447745682988' },
@@ -27,9 +30,8 @@ export const site = {
 export const nav = [
   { href: '/boats-for-sale', label: 'Boats for Sale' },
   { href: '/brokerage', label: 'Brokerage' },
-  { href: '/detailing', label: 'Detailing' },
-  { href: '/servicing', label: 'Servicing' },
-  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/trailers', label: 'Trailers' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -38,15 +40,15 @@ export const nav = [
 export const offers = [
   { slug: 'boats-for-sale', href: '/boats-for-sale', title: 'Boats for Sale', text: 'Browse our current listings. Get in touch if you need a boat sourced or enquire what is coming to the market.', photo: 'trailer' },
   { slug: 'brokerage', href: '/brokerage', title: 'Boat Brokerage', text: 'Professional listings, photography and marketing to get your boat sold.', photo: 'stern' },
-  { slug: 'detailing', href: '/detailing', title: 'Detailing', text: 'Professional gelcoat restorations to antifouling & interior cleaning.', photo: 'interior' },
-  { slug: 'servicing', href: '/servicing', title: 'Servicing', text: 'Routine servicing to maintenance and repairs.', photo: 'mc-shed' },
+  { slug: 'detailing', href: '/services#detailing', title: 'Detailing', text: 'Professional gelcoat restorations to antifouling & interior cleaning.', photo: 'interior' },
+  { slug: 'servicing', href: '/services#servicing', title: 'Servicing', text: 'Routine servicing to maintenance and repairs.', photo: 'mc-shed' },
 ];
 
 export const home = {
   title: 'Loughside | Boat Sales',
   whySell: {
     title: 'Why sell your boat with Loughside?',
-    lead: 'When you’re selling a boat, you want straight advice and serious buyers – not time-wasters.',
+    lead: 'When you’re selling a boat, you want straight advice and serious buyers.',
     listIntro: 'With Loughside Boat Sales you get:',
     list: [
       'Honest valuations and clear communication throughout the sale',
@@ -91,16 +93,16 @@ export const brokerage = {
     'Advice on pricing, offers and negotiation',
     'Support with paperwork and handover',
   ],
-  points: [
-    'Independent, local broker on Lough Erne',
-    'Personal one-to-one service with Johnny',
-    'Experience with both sports boats and cruisers',
-    'Honest advice – not just the price you want to hear',
-  ],
+};
+
+// Detailing and Servicing now share one Services page (the owner's request); each keeps its own copy.
+export const services = {
+  title: 'Services | Loughside',
+  h1: 'Services',
+  intro: 'Professional gelcoat restorations to antifouling & interior cleaning, and routine servicing to maintenance and repairs.',
 };
 
 export const detailing = {
-  title: 'Detailing | Loughside',
   h1: 'Boat Detailing',
   intro: 'Professional gelcoat restorations to antifouling & interior cleaning.',
   cta: 'Request detailing quote',
@@ -121,7 +123,6 @@ export const detailing = {
 };
 
 export const servicing = {
-  title: 'Servicing | Loughside',
   h1: 'Boat Servicing',
   intro: 'Routine servicing to maintenance and repairs',
   cta: 'Book a service',
@@ -138,31 +139,20 @@ export const servicing = {
   band: { title: 'Want your boat running at its best?', text: 'We can service and maintain your boat so it’s ready for every trip – and spot issues before they become problems' },
 };
 
+// The About page was replaced by Trailers at the owner's request; the homepage keeps this short About section.
 export const about = {
-  title: 'About | Loughside',
-  h1: 'About Loughside Boat Sales',
   intro: 'Loughside Boat Sales is an independent boat brokerage based on Lough Erne. We help our customers to buy, sell and source the right boats for them. A service run by boat owners for boat owners.',
-  people: [
-    {
-      name: 'Jonny',
-      heading: 'Meet Jonny',
-      text: [
-        'Jonny has been around boats on Lough Erne for 20 years after initially setting up a successful independent boat detailing service. This has led to a customer base that now trust us with the handling and sale of their boats.',
-        'We have setup Loughside Boat Sales to offer a fully insured, local, independent brokerage that treats every boat as if it was our own.',
-      ],
-      photo: null, // "(will get a picture)" — blank frame until supplied
-    },
-    {
-      name: 'John',
-      heading: 'Meet John',
-      text: [
-        'John has been around boats all his life, growing up on the shores of Lough Erne. With over 10 years as a marine engineer there’s no job too big or small.',
-        'Whether you’re moving up, downsizing or selling a much-loved boat, he’ll give you straight, realistic advice and keep you updated at every stage.',
-      ],
-      photo: 'john-helm', // shown beside "Meet John" on the old About page
-    },
-  ],
-  band: { title: 'Thinking about selling or upgrading?', text: 'If you would like a no obligation chat about your options, we are happy to talk boats.' },
+};
+
+// Trailers: the owner's note is "Extreme Trailers Agents" with more information to follow, so the page says only that.
+export const trailers = {
+  title: 'Trailers | Loughside',
+  h1: 'Trailers',
+  intro: 'Loughside Boat Sales are agents for Extreme Trailers.',
+  cta: 'Enquire about a trailer',
+  brand: 'Extreme Trailers',
+  statement: 'We are agents for Extreme Trailers.',
+  text: 'More information is coming soon. To talk about a trailer for your boat, call Jonny or send an enquiry.',
 };
 
 export const contact = {
@@ -170,6 +160,6 @@ export const contact = {
   h1: 'Contact Loughside Boat Sales',
   intro: 'Ready to talk about buying, selling or looking after your boat? Get in touch.',
   formTitle: 'Send an enquiry',
-  formIntro: 'Tell us a little about what you’re looking for and John will reply with some options and next steps.',
+  formIntro: 'Tell us a little about what you’re looking for and Jonny will reply with some options and next steps.',
   fields: { name: 'Name', email: 'Email Address', phone: 'Phone Number', message: 'Message', submit: 'Submit' },
 };

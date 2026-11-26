@@ -6,6 +6,10 @@ import m from '../../data/mark.json';
 import photos from '../../data/photos.json';
 import Arrow from '../site/Arrow.astro';
 import { offers } from '../../data/site';
+import { sizeUrl, type SitePhotos } from '../../data/crm';
+// `own`: blade pictures the owner uploaded in the CRM (slots blade-1 … blade-4); empty slots keep the built-in photo.
+interface Props { own?: SitePhotos }
+const { own = {} } = Astro.props;
 const boxes = [
   { x: -132, y: -284, w: 182, h: 240 },
   { x: 44, y: -132, w: 240, h: 182 },
@@ -13,6 +17,7 @@ const boxes = [
   { x: -284, y: -50, w: 240, h: 182 },
 ];
 const pic = (name: string) => { const p = (photos as any)[name]; const w = p.widths.find((x: number) => x >= 960) ?? p.widths.at(-1); return `/img/${name}-${w === 1920 ? 1440 : w}.webp`; };
+const blade = (i: number, name: string) => (own[`blade-${i + 1}`] ? sizeUrl(own[`blade-${i + 1}`], 900) : pic(name));
 const R = 253;
 ---
 <section class="fb section on-mist" data-fb aria-labelledby="fb-h">
@@ -36,7 +41,7 @@ const R = 253;
               <g data-blade-scale>
                 <g clip-path={`url(#fb-c${i})`}>
                   <rect x={boxes[i].x} y={boxes[i].y} width={boxes[i].w} height={boxes[i].h} fill="var(--blade)" />
-                  <image class="fb__img" href={pic(o.photo)} x={boxes[i].x} y={boxes[i].y} width={boxes[i].w} height={boxes[i].h} preserveAspectRatio="xMidYMid slice" />
+                  <image class="fb__img" href={blade(i, o.photo)} x={boxes[i].x} y={boxes[i].y} width={boxes[i].w} height={boxes[i].h} preserveAspectRatio="xMidYMid slice" />
                   <path class="fb__tint" d={m.blade} transform={`rotate(${i * 90})`} />
                 </g>
               </g>
@@ -53,17 +58,17 @@ const R = 253;
       <p class="label label-row fb__k">What we do</p>
       <h2 id="fb-h" class="display d2">Boats &amp; Services</h2>
     </div>
-      <ol class="fb__list" data-fb-list>
+      <ul class="fb__list" data-fb-list>
         {offers.map((o, i) => (
           <li data-row={i}>
             <a href={o.href} class="fb__row" data-row-link={i}>
-              <span class="label fb__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="bul fb__n" aria-hidden="true"></span>
               <span class="fb__txt"><span class="display fb__t">{o.title}</span><span class="fb__d">{o.text}</span></span>
               <Arrow class="fb__arr" />
             </a>
           </li>
         ))}
-      </ol>
+      </ul>
   </div>
 </section>
 <style>
@@ -89,14 +94,13 @@ const R = 253;
   .fb__replay:hover { color: var(--blade); border-color: var(--blade); }
   .fb__k { color: var(--blade); margin-bottom: var(--s-4); }
   .fb__list { margin-top: var(--s-6); border-top: 1px solid var(--line); }
-  .fb__row { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr) 24px; gap: var(--s-3); align-items: start; padding: 1.25rem 0; border-bottom: 1px solid var(--line); transition: background-color var(--dur) var(--ease-out); }
-  .fb__n { color: var(--ink-3); padding-top: 0.5rem; transition: color var(--dur); }
+  .fb__row { position: relative; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 24px; gap: var(--s-3); align-items: start; padding: 1.25rem 0; border-bottom: 1px solid var(--line); transition: background-color var(--dur) var(--ease-out); }
+  .fb__n { margin-top: 0.85rem; transform: none; }
   .fb__txt { display: grid; gap: 0.35rem; }
   .fb__t { font-size: var(--fs-display-3); line-height: 1.05; transition: color var(--dur); }
   .fb__d { color: var(--ink-2); max-width: 46ch; }
   .fb__arr { width: 20px; height: 20px; margin-top: 0.55rem; color: var(--ink-3); transition: transform var(--dur) var(--ease-out), color var(--dur); }
   .fb__row:hover .fb__t, .fb__row:focus-visible .fb__t, .fb__row.is-on .fb__t { color: var(--blade); }
-  .fb__row:hover .fb__n, .fb__row.is-on .fb__n { color: var(--blade); }
   .fb__row:hover .fb__arr, .fb__row.is-on .fb__arr { transform: translateX(4px); color: var(--blade); }
   @media (max-width: 960px) {
     .fb__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'stage' 'list'; grid-template-rows: auto; gap: var(--s-6); }

@@ -44,6 +44,10 @@ ul, ol { padding: 0; list-style: none; }
 .label-row { display: flex; align-items: center; gap: var(--s-3); }
 .label-row::before { content: ''; width: 22px; height: 1px; background: currentColor; opacity: 0.6; }
 
+/* Bulleted lists: a small square in propeller blue (the owner asked for bullets rather than numbers) */
+.bul { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 1px; background: var(--blade); transform: translateY(-0.18em); }
+.on-dark .bul, .on-deep .bul { background: var(--lough-light); }
+
 /* Buttons — square-shouldered, blade blue; the fill slides in from the hub side */
 .btn {
   --b-bg: var(--blade); --b-fg: var(--white); --b-hover: var(--blade-hi);
@@ -79,6 +83,16 @@ ul, ol { padding: 0; list-style: none; }
 /* Photo grade: one shared treatment so phone snaps read as a set */
 .photo { position: relative; overflow: hidden; background: var(--navy-2); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* SOLD banner: a ribbon across the top-left corner of a boat's photo (the listing stays on the site) */
+.sold-ribbon {
+  position: absolute; left: 0; top: 0; z-index: 2; width: 240px; padding: 0.6rem 0; text-align: center;
+  transform: translate(-72px, 32px) rotate(-45deg); transform-origin: center;
+  background: var(--sold); color: var(--white); box-shadow: 0 6px 18px rgba(7, 19, 38, 0.35);
+  font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1;
+  pointer-events: none;
+}
+@media (max-width: 520px) { .sold-ribbon { width: 200px; padding: 0.5rem 0; font-size: 0.9rem; transform: translate(-62px, 26px) rotate(-45deg); } }
 
 /* Reveals — transform/opacity only; never hidden unless JS is running */
 .js [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); }

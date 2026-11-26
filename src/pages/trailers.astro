@@ -1,0 +1,43 @@
+---
+// Trailers replaces the About page (the owner's request). He will send fuller information later, so the page
+// says only what he told us: Loughside are agents for Extreme Trailers.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/site/PageHero.astro';
+import Arrow from '../components/site/Arrow.astro';
+import EnquiryBand from '../components/site/EnquiryBand.astro';
+import { trailers as t, home, site } from '../data/site';
+const href = '/contact?service=trailers';
+---
+<Base title={t.title} description={`${t.intro} ${t.text}`}>
+  <PageHero kicker="Trailers" title={t.h1} intro={t.intro} photo="trailer" pos="50% 55%" cta={t.cta} href={href} />
+  <section class="tr section">
+    <div class="container tr__grid">
+      <div>
+        <p class="label label-row tr__k" data-reveal>{t.brand}</p>
+        <h2 class="display d2 tr__h" data-reveal>{t.statement}</h2>
+      </div>
+      <div class="tr__side">
+        <p class="lead tr__t" data-reveal>{t.text}</p>
+        <ul class="tr__tels" data-reveal>
+          {site.phones.map((p) => (<li><a href={`tel:${p.tel}`}><span class="label">{p.who}</span><span class="display tr__num">{p.display}</span></a></li>))}
+        </ul>
+        <a class="btn" href={href} data-reveal>{t.cta}<Arrow /></a>
+      </div>
+    </div>
+  </section>
+  <EnquiryBand title={home.ready.title} text={home.ready.text} href={href} />
+</Base>
+<style>
+  .tr__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--s-8); align-items: start; }
+  .tr__k { color: var(--blade); margin-bottom: var(--s-4); }
+  .tr__h { max-width: 14ch; }
+  .tr__side { display: grid; gap: var(--s-6); justify-items: start; }
+  .tr__t { color: var(--ink-2); max-width: 44ch; }
+  .tr__tels { width: 100%; }
+  .tr__tels a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+  .tr__tels li:first-child a { border-top: 1px solid var(--line); }
+  .tr__tels .label { color: var(--ink-3); }
+  .tr__num { font-size: var(--fs-display-3); line-height: 1; transition: color var(--dur); }
+  .tr__tels a:hover .tr__num { color: var(--blade); }
+  @media (max-width: 900px) { .tr__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
+</style>

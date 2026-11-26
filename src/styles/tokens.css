@@ -18,6 +18,7 @@
   --on-dark-3: rgba(243, 246, 251, 0.5);
   --lough-light: #a8b6f2; /* small highlights on navy only */
   --go: #3fae7a; /* "Available Now" status dot — starboard green */
+  --sold: #c8102e; /* SOLD ribbon — port red */
   --line: rgba(13, 22, 38, 0.12);
   --line-dark: rgba(243, 246, 251, 0.14);
 

@@ -3,7 +3,9 @@
 import Photo from './Photo.astro';
 import Arrow from './Arrow.astro';
 import { site } from '../../data/site';
-interface Props { kicker: string; title: string; intro?: string; photo?: string; pos?: string; posMobile?: string; cta?: string; href?: string; compact?: boolean; tall?: boolean }
+import type { PhotoRef } from '../../data/boats';
+// `photo` is a built-in photo name, or a picture the owner uploaded in the CRM.
+interface Props { kicker: string; title: string; intro?: string; photo?: PhotoRef; pos?: string; posMobile?: string; cta?: string; href?: string; compact?: boolean; tall?: boolean }
 const { kicker, title, intro, photo, pos = '50% 50%', posMobile, cta, href = '/contact', compact = false, tall = false } = Astro.props;
 ---
 <section class:list={['ph', { 'ph--compact': compact, 'ph--photo': !!photo, 'ph--tall': tall }]}>

@@ -26,7 +26,7 @@ const big = (n: PhotoRef) => (typeof n === 'string' ? { src: `/img/${n}-${P[n].w
         <div class="bt__gallery">
           <button class="bt__main photo" type="button" data-open="0" aria-label={`Open photo 1 of ${boat.photos.length}`}>
             <Photo name={boat.photos[0]} alt={boat.title} priority sizes="(max-width: 960px) 100vw, 60vw" />
-            {boat.status && <span class:list={['bt__status label', { 'is-sold': boat.sold }]}><i></i>{boat.status}</span>}
+            {boat.sold ? <span class="sold-ribbon" aria-hidden="true">Sold</span> : boat.status && <span class="bt__status label"><i></i>{boat.status}</span>}
           </button>
           <ul class="bt__thumbs">
             {boat.photos.slice(1).map((ph, i) => (
@@ -95,7 +95,6 @@ const big = (n: PhotoRef) => (typeof n === 'string' ? { src: `/img/${n}-${P[n].w
   .bt__main { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius); cursor: zoom-in; }
   .bt__status { position: absolute; left: var(--s-4); top: var(--s-4); display: inline-flex; align-items: center; gap: 0.55em; padding: 0.55em 0.8em; background: rgba(7, 19, 38, 0.82); color: var(--white); border-radius: var(--radius); }
   .bt__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--go); }
-  .bt__status.is-sold i { background: #f2a33a; }
   .bt__thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-3); }
   .bt__thumbs button { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--radius); cursor: zoom-in; }
   .bt__thumbs button :global(img), .bt__main :global(img) { transition: transform 0.8s var(--ease-out); }

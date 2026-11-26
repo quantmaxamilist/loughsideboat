@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/serviceinhg",
-      "destination": "/servicing",
+      "destination": "/services#servicing",
       "permanent": true
     },
     {
       "source": "/serviceinhg/",
-      "destination": "/servicing",
+      "destination": "/services#servicing",
       "permanent": true
     },
     {
@@ -38,6 +38,36 @@
     {
       "source": "/category/boats-for-sale/",
       "destination": "/boats-for-sale",
+      "permanent": true
+    },
+    {
+      "source": "/detailing",
+      "destination": "/services#detailing",
+      "permanent": true
+    },
+    {
+      "source": "/detailing/",
+      "destination": "/services#detailing",
+      "permanent": true
+    },
+    {
+      "source": "/servicing",
+      "destination": "/services#servicing",
+      "permanent": true
+    },
+    {
+      "source": "/servicing/",
+      "destination": "/services#servicing",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/",
       "permanent": true
     }
   ]

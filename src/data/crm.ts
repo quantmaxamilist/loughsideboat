@@ -60,5 +60,27 @@ export async function getBoats(): Promise<Boat[]> {
   }
 }
 
+// Website photos the owner has swapped in the CRM ("Website photos"), keyed by slot (home-hero, brokerage-hero,
+// blade-1…4). An empty slot, or a CRM that can't be reached, means the page keeps its built-in picture.
+export type SitePhotos = Record<string, Exclude<PhotoRef, string>>;
+export async function getSitePhotos(): Promise<SitePhotos> {
+  if (!CRM.url || !CRM.key) return {};
+  try {
+    const q = new URLSearchParams({ select: 'slot,photo', business_id: `eq.${CRM.business}` });
+    const res = await fetch(`${CRM.url}/rest/v1/site_photos?${q}`, { headers: { apikey: CRM.key }, signal: AbortSignal.timeout(4000) });
+    if (!res.ok) throw new Error(`CRM ${res.status}`);
+    const rows = (await res.json()) as { slot: string; photo: Row['photos'][number] }[];
+    return Object.fromEntries(rows.filter((r) => r.photo?.base && r.photo.widths?.length).map((r) => [r.slot, photo(r.photo) as Exclude<PhotoRef, string>]));
+  } catch (e) {
+    console.error('[crm] using built-in site photos:', (e as Error).message);
+    return {};
+  }
+}
+// The smallest uploaded size that is at least `min` px wide (for places that can't use a srcset, e.g. SVG <image>).
+export const sizeUrl = (p: Exclude<PhotoRef, string>, min: number) => {
+  const all = p.srcset.split(', ').map((x) => { const [u, w] = x.split(' '); return { u, w: parseInt(w) }; });
+  return (all.find((x) => x.w >= min) ?? all[all.length - 1]).u;
+};
+
 // Short CDN cache (no stale copies) so changes made in the CRM show on the next refresh after ~10s.
 export const LISTING_CACHE = 'public, max-age=0, s-maxage=10';
