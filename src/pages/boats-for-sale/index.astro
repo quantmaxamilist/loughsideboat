@@ -11,7 +11,7 @@ const live = boats.filter((x) => !x.sold).length;
 Astro.response.headers.set('Cache-Control', LISTING_CACHE);
 ---
 <Base title={b.title} description={`${b.intro} ${boats.map((x) => x.title).join(', ')}.`}>
-  <PageHero kicker={`${live} ${live === 1 ? 'boat' : 'boats'} for sale`} title={b.h1} intro={b.intro} photo="trailer" pos="50% 55%" cta="Send an Enquiry" href="/contact?service=buying" />
+  <PageHero kicker={`${live} ${live === 1 ? 'boat' : 'boats'} for sale`} title={b.h1} intro={b.intro} photo="cruiser-trees" pos="50% 56%" posMobile="46% 50%" tall cta="Send an Enquiry" href="/contact?service=buying" />
   <section class="bl section">
     <div class="container bl__grid">
       {boats.map((x, i) => <BoatCard boat={x} tone="light" i={i} />)}

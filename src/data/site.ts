@@ -35,13 +35,14 @@ export const nav = [
   { href: '/contact', label: 'Contact' },
 ];
 
-// The four things Loughside does — one per propeller blade. Text verbatim from the homepage service boxes
+// The four things Loughside does — one per propeller blade. Photos are the owner's own, all of boats on the water
+// (his request, 26 Nov 2026: nothing on trailers). Text verbatim from the homepage service boxes
 // and the Boats for Sale page intro.
 export const offers = [
-  { slug: 'boats-for-sale', href: '/boats-for-sale', title: 'Boats for Sale', text: 'Browse our current listings. Get in touch if you need a boat sourced or enquire what is coming to the market.', photo: 'trailer' },
-  { slug: 'brokerage', href: '/brokerage', title: 'Boat Brokerage', text: 'Professional listings, photography and marketing to get your boat sold.', photo: 'stern' },
-  { slug: 'detailing', href: '/services#detailing', title: 'Detailing', text: 'Professional gelcoat restorations to antifouling & interior cleaning.', photo: 'interior' },
-  { slug: 'servicing', href: '/services#servicing', title: 'Servicing', text: 'Routine servicing to maintenance and repairs.', photo: 'mc-shed' },
+  { slug: 'boats-for-sale', href: '/boats-for-sale', title: 'Boats for Sale', text: 'Browse our current listings. Get in touch if you need a boat sourced or enquire what is coming to the market.', photo: 'cruiser-bow' },
+  { slug: 'brokerage', href: '/brokerage', title: 'Boat Brokerage', text: 'Professional listings, photography and marketing to get your boat sold.', photo: 'ski-yellow' },
+  { slug: 'detailing', href: '/services#detailing', title: 'Detailing', text: 'Professional gelcoat restorations to antifouling & interior cleaning.', photo: 'cuddy' },
+  { slug: 'servicing', href: '/services#servicing', title: 'Servicing', text: 'Routine servicing to maintenance and repairs.', photo: 'wake' },
 ];
 
 export const home = {

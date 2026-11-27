@@ -4,7 +4,7 @@ import Photo from '../site/Photo.astro';
 import Arrow from '../site/Arrow.astro';
 interface Props {
   id: string; kicker: string; h2: string; intro: string; cta: string; boxes: string[]; whyTitle: string; why: string[];
-  photo: string; photoAlt: string; band: { title: string; text: string }; tone?: 'white' | 'mist'; flip?: boolean; wide?: boolean;
+  photo: string; photoAlt: string; photoPos?: string; band: { title: string; text: string }; tone?: 'white' | 'mist'; flip?: boolean; wide?: boolean;
 }
 const p = Astro.props;
 const href = `/contact?service=${p.id}`;
@@ -24,7 +24,7 @@ const href = `/contact?service=${p.id}`;
       ))}
     </ul>
     <div class="svb__grid">
-      <figure class:list={['svb__fig photo', { 'svb__fig--wide': p.wide }]} data-reveal><Photo name={p.photo} alt={p.photoAlt} sizes="(max-width: 900px) 100vw, 42vw" /></figure>
+      <figure class:list={['svb__fig photo', { 'svb__fig--wide': p.wide }]} data-reveal><Photo name={p.photo} alt={p.photoAlt} sizes="(max-width: 900px) 100vw, 42vw" pos={p.photoPos} /></figure>
       <div class="svb__why">
         <h3 class="display d3 svb__h" data-reveal>{p.whyTitle}</h3>
         <ul class:list={['svb__list', { 'svb__list--2': p.why.length > 6 }]}>
