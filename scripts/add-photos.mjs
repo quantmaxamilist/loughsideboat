@@ -15,10 +15,18 @@ const P = {
   'ski-yellow': 'p02.jpg',     // propeller: Brokerage
   'cuddy': 'p11.jpg',          // propeller: Detailing
   'wake': 'p04.jpg',           // propeller: Servicing
+  // homepage gallery (the slipway photo above is in it too)
+  'gal-p01': 'p01.jpg', 'gal-p03': 'p03.jpg', 'gal-p05': 'p05.jpg', 'gal-p06': 'p06.jpg', 'gal-p07': 'p07.jpg',
+  'gal-p10': 'p10.jpg', 'gal-p13': 'p13.jpg', 'gal-p16': 'p16.jpg', 'gal-p17': 'p17.jpg', 'gal-p18': 'p18.jpg',
+  'gal-p20': 'p20.jpg', 'gal-p21': 'p21.jpg', 'gal-p23': 'p23.jpg', 'gal-p25': 'p25.jpg', 'gal-p26': 'p26.jpg',
+  'gal-p27': 'p27.jpg',
 };
+// Only (re)build the keys named on the command line, if any: node scripts/add-photos.mjs gal-p01 gal-p03 …
+const only = process.argv.slice(2);
 
 const man = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 for (const [key, file] of Object.entries(P)) {
+  if (only.length && !only.includes(key)) continue;
   const base = sharp(`${SRC}/${file}`).rotate();
   const { width: W, height: H } = await base.clone().toBuffer({ resolveWithObject: true }).then((r) => r.info);
   const { channels } = await base.clone().stats();

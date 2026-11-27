@@ -1,0 +1,111 @@
+---
+// Homepage gallery of the owner's on-the-water photos. Square tiles plus a few two-column wide ones on an even
+// grid (rows are sized from the grid's own width, so wide and square tiles always line up). The first SHOW tiles
+// fill three rows on a desktop; "Show all" reveals the rest. Tap any photo for a full-screen viewer.
+import Photo from '../site/Photo.astro';
+import photos from '../../data/photos.json';
+import { gallery, site } from '../../data/site';
+const SHOW = 9;
+const P = photos as Record<string, { w: number; h: number; widths: number[] }>;
+const big = (name: string, alt: string) => {
+  const p = P[name];
+  const w = p.widths.filter((x) => x <= 1440).at(-1);
+  return { src: `/img/${name}-${w}.webp`, w: p.w, h: p.h, alt };
+};
+---
+<section class="gal section on-mist" data-gal aria-labelledby="gal-h">
+  <div class="container">
+    <div class="gal__head">
+      <div>
+        <p class="label label-row gal__k" data-reveal>Gallery</p>
+        <h2 id="gal-h" class="display d2" data-reveal>Boats on the water</h2>
+      </div>
+      <a class="gal__ig" href={site.instagram.url} target="_blank" rel="noopener" data-reveal>
+        <span class="label">Instagram</span><span class="link-u">{site.instagram.handle}</span>
+      </a>
+    </div>
+    <div class="gal__wrap">
+      <ul class="gal__grid">
+        {gallery.map((g, i) => (
+          <li class:list={['gal__item', { 'gal__item--wide': g.wide }]} hidden={i >= SHOW ? true : undefined} data-reveal={i < SHOW ? '' : undefined} data-reveal-delay={i < SHOW ? (i % 3) * 70 : undefined}>
+            <button type="button" class="gal__btn photo" data-gal-open={i} aria-label={`Open photo ${i + 1} of ${gallery.length}: ${g.alt}`}>
+              <Photo name={g.photo} alt={g.alt} sizes={g.wide ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 50vw, 25vw'} pos={g.pos} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    {gallery.length > SHOW && <button type="button" class="btn btn--ghost-dark gal__more" data-gal-more>Show all {gallery.length} photos</button>}
+  </div>
+
+  <dialog class="glb" data-gal-lb aria-label="Photo gallery">
+    <img data-gal-img alt="" />
+    <p class="label glb__count" data-gal-count></p>
+    <button class="glb__btn glb__prev" type="button" data-gal-prev aria-label="Previous photo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></button>
+    <button class="glb__btn glb__next" type="button" data-gal-next aria-label="Next photo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></button>
+    <button class="glb__close" type="button" data-gal-close aria-label="Close"><i></i><i></i></button>
+  </dialog>
+  <script is:inline type="application/json" data-gal-list set:html={JSON.stringify(gallery.map((g) => big(g.photo, g.alt)))}></script>
+</section>
+
+<style>
+  .gal__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-5); flex-wrap: wrap; margin-bottom: var(--s-7); }
+  .gal__k { color: var(--blade); margin-bottom: var(--s-4); }
+  .gal__ig { display: grid; gap: 0.15rem; font-family: var(--font-mono); font-size: 1rem; padding-bottom: 0.4rem; }
+  .gal__ig .label { color: var(--ink-3); font-size: 0.6875rem; }
+  .gal__ig:hover .link-u { background-size: 100% 1px; }
+  .gal__wrap { container-type: inline-size; }
+  .gal__grid { --g: var(--s-3); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc((100cqi - 3 * var(--g)) / 4); grid-auto-flow: dense; gap: var(--g); }
+  .gal__item--wide { grid-column: span 2; }
+  .gal__btn { display: block; width: 100%; height: 100%; border-radius: var(--radius); cursor: zoom-in; }
+  .gal__btn :global(img) { transition: transform 1s var(--ease-out); }
+  .gal__btn:hover :global(img) { transform: scale(1.035); }
+  .gal__more { margin-top: var(--s-6); }
+  @media (max-width: 760px) {
+    .gal__grid { --g: 0.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc((100cqi - var(--g)) / 2); }
+    .gal__head { margin-bottom: var(--s-6); }
+  }
+
+  .glb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(5, 12, 26, 0.96); color: #fff; }
+  .glb[open] { display: grid; place-items: center; }
+  .glb::backdrop { background: rgba(5, 12, 26, 0.9); }
+  .glb img { max-width: min(92vw, 1100px); max-height: 82dvh; width: auto; height: auto; object-fit: contain; border-radius: var(--radius); }
+  .glb__count { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); color: rgba(255, 255, 255, 0.7); }
+  .glb__btn, .glb__close { position: absolute; width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--radius); background: rgba(255, 255, 255, 0.08); color: #fff; }
+  .glb__btn svg { width: 22px; height: 22px; }
+  .glb__btn:hover, .glb__close:hover { background: rgba(255, 255, 255, 0.16); }
+  .glb__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .glb__next { right: 16px; top: 50%; transform: translateY(-50%); }
+  .glb__close { right: 16px; top: 16px; }
+  .glb__close i { position: absolute; left: 15px; right: 15px; top: 25px; height: 1.5px; background: #fff; }
+  .glb__close i:first-child { transform: rotate(45deg); } .glb__close i:last-child { transform: rotate(-45deg); }
+  @media (max-width: 640px) { .glb__btn { top: auto; bottom: 12px; transform: none; } .glb__count { bottom: 30px; } }
+</style>
+
+<script>
+  import { getLenis } from '../../scripts/core.js';
+  const root = document.querySelector('[data-gal]');
+  if (root) {
+    const more = root.querySelector('[data-gal-more]');
+    more?.addEventListener('click', () => {
+      root.querySelectorAll('.gal__item[hidden]').forEach((li) => { li.hidden = false; });
+      more.remove();
+    });
+    const list = JSON.parse(root.querySelector('[data-gal-list]')?.textContent || '[]');
+    const dlg = root.querySelector('[data-gal-lb]');
+    const img = dlg.querySelector('[data-gal-img]');
+    const count = dlg.querySelector('[data-gal-count]');
+    let i = 0, startX = null;
+    const show = (n) => { i = (n + list.length) % list.length; const p = list[i]; img.src = p.src; img.width = p.w; img.height = p.h; img.alt = p.alt; count.textContent = `Photo ${i + 1} of ${list.length}`; };
+    const close = () => { if (dlg.open) dlg.close(); };
+    root.querySelectorAll('[data-gal-open]').forEach((b) => b.addEventListener('click', () => { show(+b.dataset.galOpen); dlg.showModal(); getLenis()?.stop(); }));
+    dlg.querySelector('[data-gal-prev]').addEventListener('click', () => show(i - 1));
+    dlg.querySelector('[data-gal-next]').addEventListener('click', () => show(i + 1));
+    dlg.querySelector('[data-gal-close]').addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', () => getLenis()?.start());
+    dlg.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (e) => { if (startX == null) return; const dx = e.changedTouches[0].clientX - startX; startX = null; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
+    addEventListener('keydown', (e) => { if (!dlg.open) return; if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  }
+</script>

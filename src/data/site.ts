@@ -25,6 +25,7 @@ export const site = {
     { who: 'John', display: '07927 903935', tel: '+447927903935' },
   ],
   copyright: 'Loughside Boat Sales. All rights reserved.',
+  instagram: { handle: '@loughside_boat_sales', url: 'https://www.instagram.com/loughside_boat_sales/' },
 };
 
 export const nav = [
@@ -43,6 +44,29 @@ export const offers = [
   { slug: 'brokerage', href: '/brokerage', title: 'Boat Brokerage', text: 'Professional listings, photography and marketing to get your boat sold.', photo: 'ski-yellow' },
   { slug: 'detailing', href: '/services#detailing', title: 'Detailing', text: 'Professional gelcoat restorations to antifouling & interior cleaning.', photo: 'cuddy' },
   { slug: 'servicing', href: '/services#servicing', title: 'Servicing', text: 'Routine servicing to maintenance and repairs.', photo: 'wake' },
+];
+
+// Homepage gallery: the owner's own photos of boats on the water (WhatsApp, 26 Nov 2026). Added 27 Nov while he
+// decides whether to keep it — remove <Gallery /> from HomePage.astro to drop it. The first 9 show (3 rows on a
+// desktop); "Show all" reveals the rest. `wide` tiles take two columns; `pos` steers the crop.
+export const gallery: { photo: string; alt: string; wide?: boolean; pos?: string }[] = [
+  { photo: 'gal-p17', alt: 'Sports cruiser on still water, reflected in the lough', wide: true, pos: '50% 46%' },
+  { photo: 'gal-p03', alt: 'Red and white ski boat moored by the reeds', pos: '50% 44%' },
+  { photo: 'gal-p10', alt: 'Red ski boat under way on the lough' },
+  { photo: 'gal-p01', alt: 'Bowrider with a blue canopy on the lough' },
+  { photo: 'gal-p13', alt: 'Yellow wakeboard boat on the lough', wide: true, pos: '50% 58%' },
+  { photo: 'gal-p16', alt: 'Sports cruiser at a jetty on still water', pos: '50% 52%' },
+  { photo: 'gal-p20', alt: 'Bowrider with a wakeboard tower at a pontoon' },
+  { photo: 'slipway', alt: 'Red and white bowrider at a slipway', pos: '55% 40%' },
+  { photo: 'gal-p26', alt: 'Ski boat with a tower on calm blue water', wide: true },
+  { photo: 'gal-p27', alt: 'Ski boat on the lough under a blue sky' },
+  { photo: 'gal-p05', alt: 'Cabin cruiser on the lough' },
+  { photo: 'gal-p07', alt: 'Sports cruiser heading towards the camera' },
+  { photo: 'gal-p21', alt: 'Bowrider moored at a jetty' },
+  { photo: 'gal-p25', alt: 'Wake boat on the lough', pos: '50% 40%' },
+  { photo: 'gal-p06', alt: 'Bowrider with a wakeboard tower on the lough' },
+  { photo: 'gal-p23', alt: 'Boats moored at a jetty in the evening', pos: '50% 54%' },
+  { photo: 'gal-p18', alt: 'Sports cruiser on the lough at dusk', pos: '58% 50%' },
 ];
 
 export const home = {

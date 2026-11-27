@@ -8,6 +8,7 @@ import Offers from './Offers.astro';
 import EnquiryBand from '../site/EnquiryBand.astro';
 import FourBlades from '../wow/FourBlades.astro';
 import Polish from '../wow/Polish.astro';
+import Gallery from './Gallery.astro';
 import { home } from '../../data/site';
 import { getSitePhotos } from '../../data/crm';
 interface Props { variant: 'a' | 'b'; preview?: boolean }
@@ -21,6 +22,8 @@ const own = await getSitePhotos();
   <WhySell tone={variant === 'a' ? 'white' : 'mist'} />
   {variant === 'b' && <Polish />}
   <Listings tone={variant === 'a' ? 'dark' : 'light'} />
+  {/* gallery added 27 Nov 2026 — the owner is deciding whether to keep it */}
+  <Gallery />
   <People />
   <EnquiryBand title={home.ready.title} text={home.ready.text} />
   {preview && (
