@@ -368,13 +368,15 @@
   "wm": true
  },
  "bayliner": {
-  "w": 945,
-  "h": 1254,
+  "w": 1500,
+  "h": 2000,
   "widths": [
    480,
-   945
+   960,
+   1440,
+   1500
   ],
-  "src": "water/p15-crop.jpg"
+  "src": "water/bayliner-full.webp"
  },
  "truck-trailer": {
   "w": 1080,

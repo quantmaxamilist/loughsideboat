@@ -11,7 +11,7 @@ const MARK = 'scripts/assets/loughside-watermark.png';
 // tile shapes in the homepage gallery: square, or `wide` (two columns ≈ 2:1); `pos` matches the tile's crop
 const sq = (pos = '50% 50%') => ({ ratio: 1, pos }), wide = (pos = '50% 50%') => ({ ratio: 2, pos });
 const P = {
-  'bayliner': 'p15-crop.jpg',        // homepage top picture (cut from his screenshot; no larger original yet)
+  'bayliner': 'bayliner-full.webp',  // homepage top picture (full-size original from the owner, 30 Nov; replaced the screenshot crop)
   'truck-trailer': 'truck-trailer.webp', // Trailers top picture
   'cruiser-trees': 'p24.jpg',        // Boats for Sale top picture
   'cruiser-dusk': 'p14.jpg',         // Services top picture
