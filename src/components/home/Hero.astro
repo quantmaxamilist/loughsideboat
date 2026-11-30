@@ -21,7 +21,6 @@ const { photo } = Astro.props;
       <h1 class="display hero__h">{site.intro}</h1>
     </div>
     <div class="hero__side">
-      <p class="lead hero__sub">{site.introSub}</p>
       <div class="hero__act">
         <a class="btn" href="/boats-for-sale">View Boats For Sale<Arrow /></a>
         <a class="btn btn--ghost" href="/brokerage">Request a valuation<Arrow /></a>
@@ -47,7 +46,6 @@ const { photo } = Astro.props;
   .hero__k { color: var(--lough-light); margin-bottom: var(--s-4); }
   .hero__h { font-size: var(--fs-hero); line-height: 0.98; max-width: 17ch; text-shadow: 0 2px 30px rgba(7, 19, 38, 0.35); }
   .hero__side { display: grid; gap: var(--s-5); justify-items: start; padding-bottom: 0.4rem; }
-  .hero__sub { color: var(--on-dark); max-width: 34ch; }
   .hero__act { display: flex; flex-wrap: wrap; gap: var(--s-3); }
   .hero__tel { display: grid; font-family: var(--font-mono); font-size: 1.05rem; line-height: 1.35; }
   .hero__tel .label { color: var(--on-dark-3); font-size: 0.6875rem; }

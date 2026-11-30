@@ -8,6 +8,7 @@
 //  - changes the owner asked for on 26 Nov 2026: hero line now ends "in Fermanagh"; "– not time-wasters" dropped;
 //    the brokerage page's four extra text boxes removed; Detailing and Servicing merged into one Services page;
 //    About replaced by Trailers; email is info@loughsideboatsales.co.uk everywhere; the enquiry form names Jonny.
+//  - 30 Nov 2026: the homepage strapline "Sail into your next adventure…" removed at the owner's request.
 // Neutral UI microcopy (button labels, form tick-boxes, counts) lives in the components.
 
 export const site = {
@@ -17,7 +18,6 @@ export const site = {
   heroTitle: 'Loughside Boat Sales',
   intro: 'Independent boat brokerage, detailing and servicing in Fermanagh.',
   footerLine: 'Boat Brokerage and Services in Fermanagh',
-  introSub: 'Sail into your next adventure with honest advice and personal service.',
   email: 'info@loughsideboatsales.co.uk',
   phone: { display: '07745 682988', tel: '+447745682988', who: 'Jonny' },
   phones: [
