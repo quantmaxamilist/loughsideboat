@@ -22,6 +22,8 @@ const P = {
   'cuddy': 'p11.jpg',                // propeller: Detailing
   'wake': 'p04.jpg',                 // propeller: Servicing
   'gal-p16': 'p16.jpg',              // homepage "Why sell" photo (it was a gallery photo first, hence the key)
+  'brokerage-yellow': 'p13.jpg',     // Brokerage top picture (his choice, 30 Nov; un-watermarked copy of gal-p13)
+  'malibu': 'p26.jpg',               // Brokerage "Why choose Loughside" photo (his choice, 30 Nov)
   // homepage gallery — watermarked
   'gal-p17': { file: 'p17.jpg', wm: wide('50% 46%') },
   'gal-p03': { file: 'p03.jpg', wm: sq('50% 44%') },

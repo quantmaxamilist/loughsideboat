@@ -407,5 +407,25 @@
    1080
   ],
   "src": "water/truck-trailer.webp"
+ },
+ "brokerage-yellow": {
+  "w": 1080,
+  "h": 860,
+  "widths": [
+   480,
+   960,
+   1080
+  ],
+  "src": "water/p13.jpg"
+ },
+ "malibu": {
+  "w": 964,
+  "h": 598,
+  "widths": [
+   480,
+   960,
+   964
+  ],
+  "src": "water/p26.jpg"
  }
 }

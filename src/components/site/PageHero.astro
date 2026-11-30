@@ -5,10 +5,11 @@ import Arrow from './Arrow.astro';
 import { site } from '../../data/site';
 import type { PhotoRef } from '../../data/boats';
 // `photo` is a built-in photo name, or a picture the owner uploaded in the CRM.
-interface Props { kicker: string; title: string; intro?: string; photo?: PhotoRef; pos?: string; posMobile?: string; cta?: string; href?: string; compact?: boolean; tall?: boolean }
-const { kicker, title, intro, photo, pos = '50% 50%', posMobile, cta, href = '/contact', compact = false, tall = false } = Astro.props;
+interface Props { kicker: string; title: string; intro?: string; photo?: PhotoRef; pos?: string; posMobile?: string; cta?: string; href?: string; compact?: boolean; tall?: boolean; stack?: boolean }
+// `stack`: on phones the photo sits above the text instead of under it (for photos whose subject is mid-frame).
+const { kicker, title, intro, photo, pos = '50% 50%', posMobile, cta, href = '/contact', compact = false, tall = false, stack = false } = Astro.props;
 ---
-<section class:list={['ph', { 'ph--compact': compact, 'ph--photo': !!photo, 'ph--tall': tall }]}>
+<section class:list={['ph', { 'ph--compact': compact, 'ph--photo': !!photo, 'ph--tall': tall, 'ph--stack': stack && !!photo }]}>
   {photo && <div class="ph__bg" style={`--pos:${pos};--pos-m:${posMobile ?? pos}`}><Photo name={photo} alt="" priority sizes="100vw" /></div>}
   <div class="ph__shade" aria-hidden="true"></div>
   <div class="container ph__in">
@@ -42,5 +43,9 @@ const { kicker, title, intro, photo, pos = '50% 50%', posMobile, cta, href = '/c
     .ph--compact { min-height: 0; }
     .ph__bg :global(img) { object-position: var(--pos-m); }
     .ph__shade { background: linear-gradient(0deg, rgba(7, 19, 38, 0.9) 0%, rgba(7, 19, 38, 0.62) 45%, rgba(7, 19, 38, 0.15) 75%, rgba(7, 19, 38, 0.45) 100%); }
+    .ph--stack { display: block; min-height: 0; padding-top: 0; padding-bottom: clamp(2.5rem, 2rem + 4vw, 4rem); }
+    .ph--stack .ph__bg { position: relative; inset: auto; height: 56svh; min-height: 320px; }
+    .ph--stack .ph__shade { bottom: auto; height: 56svh; min-height: 320px; background: linear-gradient(180deg, rgba(7, 19, 38, 0.55) 0%, rgba(7, 19, 38, 0) 24%, rgba(7, 19, 38, 0) 60%, rgba(11, 28, 50, 1) 100%); }
+    .ph--stack .ph__in { margin-top: -3.5rem; }
   }
 </style>
