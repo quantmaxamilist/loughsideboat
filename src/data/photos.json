@@ -139,28 +139,6 @@
   "src": "water/p22.jpg",
   "wm": true
  },
- "cruiser-jetty": {
-  "w": 1500,
-  "h": 2000,
-  "widths": [
-   480,
-   960,
-   1440,
-   1500
-  ],
-  "src": "water/p30.jpg"
- },
- "bowrider": {
-  "w": 1536,
-  "h": 2048,
-  "widths": [
-   480,
-   960,
-   1440,
-   1536
-  ],
-  "src": "water/p31.jpg"
- },
  "cruiser-bow": {
   "w": 945,
   "h": 1034,
@@ -427,5 +405,16 @@
    964
   ],
   "src": "water/p26.jpg"
+ },
+ "wakeboat": {
+  "w": 1500,
+  "h": 2000,
+  "widths": [
+   480,
+   960,
+   1440,
+   1500
+  ],
+  "src": "water/p25.jpg"
  }
 }

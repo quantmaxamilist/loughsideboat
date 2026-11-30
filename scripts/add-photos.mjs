@@ -15,11 +15,10 @@ const P = {
   'truck-trailer': 'truck-trailer.webp', // Trailers top picture
   'cruiser-trees': 'p24.jpg',        // Boats for Sale top picture
   'cruiser-dusk': 'p14.jpg',         // Services top picture
-  'cruiser-jetty': 'p30.jpg',        // Services: detailing
-  'bowrider': 'p31.jpg',             // Services: servicing
+  'wakeboat': 'p25.jpg',             // Services: detailing (his choice, 30 Nov; un-watermarked copy of gal-p25)
   'cruiser-bow': 'p12.jpg',          // propeller: Boats for Sale
   'ski-yellow': 'p02.jpg',           // propeller: Brokerage
-  'cuddy': 'p11.jpg',                // propeller: Detailing
+  'cuddy': 'p11.jpg',                // propeller: Detailing; also Services: servicing (his choice, 30 Nov)
   'wake': 'p04.jpg',                 // propeller: Servicing
   'gal-p16': 'p16.jpg',              // homepage "Why sell" photo (it was a gallery photo first, hence the key)
   'brokerage-yellow': 'p13.jpg',     // Brokerage top picture (his choice, 30 Nov; un-watermarked copy of gal-p13)
