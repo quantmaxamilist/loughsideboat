@@ -45,9 +45,10 @@ const href = `/contact?service=${p.id}`;
   .svb__k { color: var(--blade); margin-bottom: var(--s-4); }
   .svb__intro { max-width: 40ch; color: var(--ink-2); justify-self: end; }
   .svb__boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
-  .svb__box { display: grid; align-content: space-between; gap: var(--s-6); min-height: 168px; padding: var(--s-5); background: var(--mist); border-top: 3px solid var(--blade); border-radius: 0 0 var(--radius) var(--radius); }
+  /* bullet sits beside the title's first line, title at the foot of the box (a lone bullet at the top looked out of line) */
+  .svb__box { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: end; align-items: baseline; column-gap: 0.9rem; min-height: 168px; padding: var(--s-5); background: var(--mist); border-top: 3px solid var(--blade); border-radius: 0 0 var(--radius) var(--radius); }
   .on-mist .svb__box { background: var(--white); }
-  .svb__bb { width: 9px; height: 9px; transform: none; }
+  .svb__bb { width: 9px; height: 9px; transform: translateY(-0.5rem); }
   .svb__bt { font-size: var(--fs-display-3); line-height: 1.05; max-width: 13ch; overflow-wrap: break-word; }
   .svb__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s-8); align-items: start; margin-top: var(--s-8); }
   .svb--flip .svb__fig { order: 2; }
@@ -66,7 +67,8 @@ const href = `/contact?service=${p.id}`;
     .svb__head, .svb__grid, .svb--flip .svb__grid { grid-template-columns: minmax(0, 1fr); }
     .svb__intro { justify-self: start; }
     .svb__boxes { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-6); }
-    .svb__box { min-height: 0; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--s-3); }
+    .svb__box { min-height: 0; column-gap: var(--s-3); }
+    .svb__bb { transform: translateY(-0.3rem); }
     .svb__fig, .svb__fig--wide { position: relative; top: 0; aspect-ratio: 16 / 11; order: 0; }
     .svb__grid { margin-top: var(--s-6); gap: var(--s-6); }
   }

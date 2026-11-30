@@ -46,7 +46,8 @@ export const offers = [
   { slug: 'servicing', href: '/services#servicing', title: 'Servicing', text: 'Routine servicing to maintenance and repairs.', photo: 'wake' },
 ];
 
-// Homepage gallery: the owner's own photos of boats on the water (WhatsApp, 26 Nov 2026). Added 27 Nov while he
+// Homepage gallery: the owner's own photos of boats on the water (WhatsApp, 26 Nov 2026), watermarked with the logo
+// at his request (29 Nov) — built by scripts/add-photos.mjs; keep each tile's `wide`/`pos` in step with that script. Added 27 Nov while he
 // decides whether to keep it — remove <Gallery /> from HomePage.astro to drop it. The first 9 show (3 rows on a
 // desktop); "Show all" reveals the rest. `wide` tiles take two columns; `pos` steers the crop.
 export const gallery: { photo: string; alt: string; wide?: boolean; pos?: string }[] = [
@@ -55,7 +56,7 @@ export const gallery: { photo: string; alt: string; wide?: boolean; pos?: string
   { photo: 'gal-p10', alt: 'Red ski boat under way on the lough' },
   { photo: 'gal-p01', alt: 'Bowrider with a blue canopy on the lough' },
   { photo: 'gal-p13', alt: 'Yellow wakeboard boat on the lough', wide: true, pos: '50% 58%' },
-  { photo: 'gal-p16', alt: 'Sports cruiser at a jetty on still water', pos: '50% 52%' },
+  { photo: 'gal-p18', alt: 'Sports cruiser on the lough at dusk', pos: '58% 50%' },
   { photo: 'gal-p20', alt: 'Bowrider with a wakeboard tower at a pontoon' },
   { photo: 'slipway', alt: 'Red and white bowrider at a slipway', pos: '55% 40%' },
   { photo: 'gal-p26', alt: 'Ski boat with a tower on calm blue water', wide: true },
@@ -65,8 +66,7 @@ export const gallery: { photo: string; alt: string; wide?: boolean; pos?: string
   { photo: 'gal-p21', alt: 'Bowrider moored at a jetty' },
   { photo: 'gal-p25', alt: 'Wake boat on the lough', pos: '50% 40%' },
   { photo: 'gal-p06', alt: 'Bowrider with a wakeboard tower on the lough' },
-  { photo: 'gal-p23', alt: 'Boats moored at a jetty in the evening', pos: '50% 54%' },
-  { photo: 'gal-p18', alt: 'Sports cruiser on the lough at dusk', pos: '58% 50%' },
+  { photo: 'gal-p23', alt: 'Boats moored at a jetty in the evening', wide: true, pos: '50% 60%' },
 ];
 
 export const home = {

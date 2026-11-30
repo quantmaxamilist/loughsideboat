@@ -136,7 +136,8 @@
    1440,
    1500
   ],
-  "src": "water/p22.jpg"
+  "src": "water/p22.jpg",
+  "wm": true
  },
  "cruiser-jetty": {
   "w": 1500,
@@ -218,7 +219,8 @@
    960,
    1080
   ],
-  "src": "water/p01.jpg"
+  "src": "water/p01.jpg",
+  "wm": true
  },
  "gal-p03": {
   "w": 1500,
@@ -229,7 +231,8 @@
    1440,
    1500
   ],
-  "src": "water/p03.jpg"
+  "src": "water/p03.jpg",
+  "wm": true
  },
  "gal-p05": {
   "w": 1020,
@@ -239,7 +242,8 @@
    960,
    1020
   ],
-  "src": "water/p05.jpg"
+  "src": "water/p05.jpg",
+  "wm": true
  },
  "gal-p06": {
   "w": 984,
@@ -249,7 +253,8 @@
    960,
    984
   ],
-  "src": "water/p06.jpg"
+  "src": "water/p06.jpg",
+  "wm": true
  },
  "gal-p07": {
   "w": 1036,
@@ -259,7 +264,8 @@
    960,
    1036
   ],
-  "src": "water/p07.jpg"
+  "src": "water/p07.jpg",
+  "wm": true
  },
  "gal-p10": {
   "w": 1080,
@@ -269,7 +275,8 @@
    960,
    1080
   ],
-  "src": "water/p10.jpg"
+  "src": "water/p10.jpg",
+  "wm": true
  },
  "gal-p13": {
   "w": 1080,
@@ -279,7 +286,8 @@
    960,
    1080
   ],
-  "src": "water/p13.jpg"
+  "src": "water/p13.jpg",
+  "wm": true
  },
  "gal-p16": {
   "w": 1200,
@@ -300,7 +308,8 @@
    1440,
    2040
   ],
-  "src": "water/p17.jpg"
+  "src": "water/p17.jpg",
+  "wm": true
  },
  "gal-p18": {
   "w": 2040,
@@ -311,7 +320,8 @@
    1440,
    2040
   ],
-  "src": "water/p18.jpg"
+  "src": "water/p18.jpg",
+  "wm": true
  },
  "gal-p20": {
   "w": 895,
@@ -320,7 +330,8 @@
    480,
    895
   ],
-  "src": "water/p20.jpg"
+  "src": "water/p20.jpg",
+  "wm": true
  },
  "gal-p21": {
   "w": 772,
@@ -329,7 +340,8 @@
    480,
    772
   ],
-  "src": "water/p21.jpg"
+  "src": "water/p21.jpg",
+  "wm": true
  },
  "gal-p23": {
   "w": 1500,
@@ -340,7 +352,8 @@
    1440,
    1500
   ],
-  "src": "water/p23.jpg"
+  "src": "water/p23.jpg",
+  "wm": true
  },
  "gal-p25": {
   "w": 1500,
@@ -351,7 +364,8 @@
    1440,
    1500
   ],
-  "src": "water/p25.jpg"
+  "src": "water/p25.jpg",
+  "wm": true
  },
  "gal-p26": {
   "w": 964,
@@ -361,7 +375,8 @@
    960,
    964
   ],
-  "src": "water/p26.jpg"
+  "src": "water/p26.jpg",
+  "wm": true
  },
  "gal-p27": {
   "w": 1057,
@@ -371,6 +386,26 @@
    960,
    1057
   ],
-  "src": "water/p27.jpg"
+  "src": "water/p27.jpg",
+  "wm": true
+ },
+ "bayliner": {
+  "w": 945,
+  "h": 1254,
+  "widths": [
+   480,
+   945
+  ],
+  "src": "water/p15-crop.jpg"
+ },
+ "truck-trailer": {
+  "w": 1080,
+  "h": 740,
+  "widths": [
+   480,
+   960,
+   1080
+  ],
+  "src": "water/truck-trailer.webp"
  }
 }

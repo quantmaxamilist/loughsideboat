@@ -30,7 +30,7 @@ export async function initHeroWater() {
   if (!img.complete) await new Promise((r) => img.addEventListener('load', r, { once: true }));
   let P;
   try { P = program(gl, FS); } catch (e) { return; }
-  const [photo, mask] = await Promise.all([loadImage(img.currentSrc || img.src), loadImage('/img/john-helm-water.png')]);
+  const [photo, mask] = await Promise.all([loadImage(img.currentSrc || img.src), loadImage(canvas.dataset.mask || '/img/bayliner-water.png')]);
   texture(gl, photo, 0); texture(gl, mask, 1);
   gl.uniform1i(P.u.uTex, 0); gl.uniform1i(P.u.uMask, 1);
   const size = () => {
