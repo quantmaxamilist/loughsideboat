@@ -14,7 +14,7 @@
 export const site = {
   name: 'Loughside Boat Sales',
   short: 'Loughside',
-  url: 'https://loughsideboatsales.co.uk',
+  url: 'https://www.loughsideboatsales.co.uk',
   heroTitle: 'Loughside Boat Sales',
   intro: 'Independent boat brokerage, detailing and servicing in Fermanagh.',
   footerLine: 'Boat Brokerage and Services in Fermanagh',

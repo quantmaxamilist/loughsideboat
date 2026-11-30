@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
 export default defineConfig({
-  site: 'https://loughsideboatsales.co.uk',
+  site: 'https://www.loughsideboatsales.co.uk',
   trailingSlash: 'ignore',
   build: { format: 'file' },
   scopedStyleStrategy: 'class',
@@ -16,7 +16,7 @@ export default defineConfig({
   integrations: [sitemap({
     filter: (p) => !p.includes('/404') && !p.includes('/wow-'),
     // on-demand pages aren't discovered automatically; boat pages are listed in /sitemap-boats.xml
-    customPages: ['https://loughsideboatsales.co.uk/', 'https://loughsideboatsales.co.uk/boats-for-sale', 'https://loughsideboatsales.co.uk/contact', 'https://loughsideboatsales.co.uk/brokerage'],
+    customPages: ['https://www.loughsideboatsales.co.uk/', 'https://www.loughsideboatsales.co.uk/boats-for-sale', 'https://www.loughsideboatsales.co.uk/contact', 'https://www.loughsideboatsales.co.uk/brokerage'],
   })],
   vite: { optimizeDeps: { include: ['gsap', 'gsap/ScrollTrigger', 'lenis'] } },
 });
