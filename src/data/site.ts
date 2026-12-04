@@ -169,14 +169,14 @@ export const about = {
   intro: 'Loughside Boat Sales is an independent boat brokerage based on Lough Erne. We help our customers to buy, sell and source the right boats for them. A service run by boat owners for boat owners.',
 };
 
-// Trailers: the owner's note was "Extreme Trailers Agents"; on 1 Dec he asked for 'Dealer' instead of agent. More information to follow.
+// Trailers: the owner asked for 'dealer' (1 Dec) and for the brand to be Vanclaes (4 Dec). More information to follow.
 export const trailers = {
   title: 'Trailers | Loughside',
   h1: 'Trailers',
-  intro: 'Loughside Boat Sales are dealers for Extreme Trailers.',
+  intro: 'Loughside Boat Sales are dealers for Vanclaes Trailers.',
   cta: 'Enquire about a trailer',
-  brand: 'Extreme Trailers',
-  statement: 'We are dealers for Extreme Trailers.',
+  brand: 'Vanclaes Trailers',
+  statement: 'We are dealers for Vanclaes Trailers.',
   text: 'More information is coming soon. To talk about a trailer for your boat, call Jonny or send an enquiry.',
 };
 
