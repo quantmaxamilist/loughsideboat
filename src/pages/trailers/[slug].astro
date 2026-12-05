@@ -1,0 +1,13 @@
+---
+// A trailer's page, from the Trailers section of the owner's CRM dashboard.
+import ListingPage from '../../components/listing/ListingPage.astro';
+import { getTrailers, LISTING_CACHE } from '../../data/crm';
+import { home } from '../../data/site';
+export const prerender = false;
+const all = await getTrailers();
+const trailer = all.find((x) => x.slug === Astro.params.slug);
+if (!trailer) return Astro.rewrite('/404');
+Astro.response.headers.set('Cache-Control', LISTING_CACHE);
+---
+<ListingPage boat={trailer} all={all} base="/trailers" crumb="Trailers" backLabel="Back To Trailers" one="trailer"
+  similar="/contact?service=trailers" band={{ ...home.ready, href: '/contact?service=trailers' }} />

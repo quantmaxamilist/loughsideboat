@@ -24,6 +24,9 @@ export type Boat = {
   viewing?: string;
   photos: PhotoRef[]; // first is the cover
   oldUrl: string;
+  videos?: { id: string; tall?: boolean }[]; // YouTube video ids from the CRM; tall = filmed upright (a Short)
+  meta?: string[]; // small line above the title; defaults to year + make
+  facts?: { label: string; value: string }[]; // extra rows under the price (trailers: max load, axles…)
 };
 
 export const boats: Boat[] = [

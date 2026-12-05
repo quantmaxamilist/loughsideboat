@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/site/PageHero.astro';
 import Arrow from '../components/site/Arrow.astro';
 import { contact as c, site } from '../data/site';
-import { getBoats, LISTING_CACHE } from '../data/crm';
+import { getBoats, getTrailers, LISTING_CACHE } from '../data/crm';
 export const prerender = false;
-const boats = (await getBoats()).filter((x) => !x.sold);
+const [boats, trailers] = (await Promise.all([getBoats(), getTrailers()])).map((l) => l.filter((x) => !x.sold));
 Astro.response.headers.set('Cache-Control', LISTING_CACHE);
 // Tick-box labels are neutral UI microcopy for the services named on the old site.
 const services = [
@@ -42,10 +42,15 @@ const services = [
             </div>
           </fieldset>
           <label class="ct__field ct__field--full">
-            <span class="label">Boat (optional)</span>
+            <span class="label">{trailers.length ? 'Boat or trailer (optional)' : 'Boat (optional)'}</span>
             <select name="boat">
               <option value="">—</option>
-              {boats.map((b) => <option value={b.slug}>{b.title} · {b.price}</option>)}
+              {trailers.length ? (
+                <>
+                  <optgroup label="Boats">{boats.map((b) => <option value={b.slug}>{b.title} · {b.price}</option>)}</optgroup>
+                  <optgroup label="Trailers">{trailers.map((t) => <option value={`trailer:${t.slug}`}>{t.title} · {t.price}</option>)}</optgroup>
+                </>
+              ) : boats.map((b) => <option value={b.slug}>{b.title} · {b.price}</option>)}
             </select>
           </label>
           <label class="ct__field"><span class="label">{c.fields.name}</span><input name="name" autocomplete="name" required /></label>
@@ -98,15 +103,17 @@ const services = [
   @media (max-width: 560px) { .ct__form { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script>
-  // Pre-tick from ?service=<slug> or ?boat=<slug>. Until a form backend (e.g. Formspree) is connected,
+  // Pre-tick from ?service=<slug>, ?boat=<slug> or ?trailer=<slug>. Until a form backend (e.g. Formspree) is connected,
   // submit opens the visitor's email app with the enquiry filled in.
   import { site } from '../data/site';
   const form = document.querySelector('[data-form]');
   if (form) {
     const q = new URLSearchParams(location.search);
-    const svc = q.get('service'), boat = q.get('boat');
+    const svc = q.get('service'), boat = q.get('boat'), trailer = q.get('trailer');
     if (svc) form.querySelectorAll('input[name=service]').forEach((i) => { if (i.value === svc) i.checked = true; });
-    if (boat) { const sel = form.querySelector('select[name=boat]'); if ([...sel.options].some((o) => o.value === boat)) { sel.value = boat; const b = form.querySelector('input[value=buying]'); if (b) b.checked = true; } }
+    const pick = (value, tick) => { const sel = form.querySelector('select[name=boat]'); if ([...sel.options].some((o) => o.value === value)) { sel.value = value; const b = form.querySelector(`input[value=${tick}]`); if (b) b.checked = true; } };
+    if (boat) pick(boat, 'buying');
+    if (trailer) pick(`trailer:${trailer}`, 'trailers');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const f = new FormData(form); const err = form.querySelector('[data-form-err]');
@@ -115,7 +122,7 @@ const services = [
       const sel = form.querySelector('select[name=boat]');
       const lines = [
         `Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Phone: ${f.get('phone') || '-'}`,
-        `Interested in: ${f.getAll('service').join(', ') || '-'}`, `Boat: ${sel.value ? sel.options[sel.selectedIndex].text : '-'}`, '', String(f.get('message')),
+        `Interested in: ${f.getAll('service').join(', ') || '-'}`, `${sel.value.startsWith('trailer:') ? 'Trailer' : 'Boat'}: ${sel.value ? sel.options[sel.selectedIndex].text : '-'}`, '', String(f.get('message')),
       ];
       location.href = `mailto:${site.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(lines.join('\n'))}`;
       form.querySelector('[data-form-done]').hidden = false;
