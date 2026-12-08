@@ -13,7 +13,7 @@ type Kind = 'boat' | 'trailer';
 type Row = {
   slug: string; status: 'published' | 'sold'; title: string; price: string | null; price_note: string | null; badge: string | null;
   location: string | null; headline: string | null; body: string | null; viewing: string | null; attrs: Record<string, string>;
-  sections: { title: string; items: string[] }[]; photos: { base: string; widths: number[]; w: number; h: number; alt?: string; ext?: string }[];
+  sections: { title: string; items: string[] }[]; photos: { base: string; widths: number[]; w: number; h: number; alt?: string; ext?: string; wm?: boolean }[];
   videos?: { id?: unknown; tall?: unknown }[];
 };
 
@@ -22,7 +22,7 @@ const TRAILER_FACTS: [string, string][] = [['condition', 'Condition'], ['load', 
 
 const photo = (p: Row['photos'][number]): PhotoRef => {
   const u = (w: number) => `${CRM.url}/storage/v1/object/public/listing-photos/${p.base}-${w}.${p.ext || 'webp'}`;
-  return { src: u(p.widths[p.widths.length - 1]), srcset: p.widths.map((w) => `${u(w)} ${w}w`).join(', '), w: p.w, h: p.h };
+  return { src: u(p.widths[p.widths.length - 1]), srcset: p.widths.map((w) => `${u(w)} ${w}w`).join(', '), w: p.w, h: p.h, ...(p.wm && { wm: true }) };
 };
 
 const toBoat = (l: Row, kind: Kind): Boat => ({

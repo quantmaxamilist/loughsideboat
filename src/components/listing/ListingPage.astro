@@ -19,7 +19,7 @@ const others = all.filter((x) => x.slug !== boat.slug && !x.sold).slice(0, 2);
 const meta = (boat.meta ?? [boat.year, boat.make]).filter(Boolean);
 const videos = boat.videos ?? [];
 const P = photos as any;
-const big = (n: PhotoRef) => (typeof n === 'string' ? { src: `/img/${n}-${P[n].widths.filter((w: number) => w <= 1440).at(-1)}.webp`, w: P[n].w, h: P[n].h } : { src: n.src, w: n.w, h: n.h });
+const big = (n: PhotoRef) => (typeof n === 'string' ? { src: `/img/${n}-${P[n].widths.filter((w: number) => w <= 1440).at(-1)}.webp`, w: P[n].w, h: P[n].h } : { src: n.src, w: n.w, h: n.h, wm: !!n.wm });
 ---
 <Base title={`${boat.title} | Loughside`} description={`${boat.title} — ${boat.price}. ${boat.headline ?? ''} ${boat.body[0] ?? ''}`.trim()} image={boat.photos[0] ? big(boat.photos[0]).src : undefined}>
   <section class="bt">
@@ -144,7 +144,8 @@ const big = (n: PhotoRef) => (typeof n === 'string' ? { src: `/img/${n}-${P[n].w
   .lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(5, 12, 26, 0.96); color: #fff; }
   .lb[open] { display: grid; place-items: center; }
   .lb::backdrop { background: rgba(5, 12, 26, 0.9); }
-  .lb img { max-width: min(92vw, 1100px); max-height: 82dvh; width: auto; height: auto; object-fit: contain; border-radius: var(--radius); }
+  /* --ar is set per photo by the script below (the visible part of the photo, see `view`) */
+  .lb img { --ar: 1.5; width: min(92vw, 1100px, calc(82dvh * var(--ar))); height: auto; aspect-ratio: var(--ar); object-fit: cover; object-position: 0 0; border-radius: var(--radius); }
   .lb__count { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); color: rgba(255, 255, 255, 0.7); }
   .lb__btn, .lb__close { position: absolute; width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--radius); background: rgba(255, 255, 255, 0.08); }
   .lb__btn :global(.arr) { width: 20px; height: 20px; }
@@ -189,7 +190,16 @@ const big = (n: PhotoRef) => (typeof n === 'string' ? { src: `/img/${n}-${P[n].w
     const img = dlg.querySelector('[data-lb-img]');
     const count = dlg.querySelector('[data-lb-count]');
     let i = 0;
-    const show = (n) => { i = (n + list.length) % list.length; img.src = list[i].src; img.width = list[i].w; img.height = list[i].h; count.textContent = `Photo ${i + 1} of ${list.length}`; };
+    // The CRM bakes the logo into the bottom corner of the centred 3:2 landscape crop that cards and the main photo
+    // show. On a tall or square photo that spot is partway up the side of the full picture, so when a photo with the
+    // logo is enlarged, the strip below (and, on a very wide photo, beside) the logo is left off: the logo then sits in
+    // the bottom corner here too. Photos without a logo are shown whole.
+    const view = (p) => {
+      if (!p.wm) return p.w / p.h;
+      const cw = Math.min(p.w, p.h * 1.5), ch = Math.min(p.h, p.w / 1.5);
+      return (p.w + cw) / (p.h + ch);
+    };
+    const show = (n) => { i = (n + list.length) % list.length; img.style.setProperty('--ar', String(view(list[i]))); img.src = list[i].src; count.textContent = `Photo ${i + 1} of ${list.length}`; };
     const close = () => { if (dlg.open) dlg.close(); getLenis()?.start(); };
     document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { show(+b.dataset.open); dlg.showModal(); getLenis()?.stop(); }));
     dlg.querySelector('[data-lb-prev]').addEventListener('click', () => show(i - 1));

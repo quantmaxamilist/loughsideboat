@@ -5,18 +5,19 @@
 // Trailers for sale come from the Trailers section of the owner's CRM dashboard (rendered on demand, like the boats).
 import Base from '../layouts/Base.astro';
 import BoatCard from '../components/boats/BoatCard.astro';
-import { getTrailers, LISTING_CACHE } from '../data/crm';
+import { getSitePhotos, getTrailers, LISTING_CACHE } from '../data/crm';
 import PageHero from '../components/site/PageHero.astro';
 import Arrow from '../components/site/Arrow.astro';
 import EnquiryBand from '../components/site/EnquiryBand.astro';
 import { trailers as t, home, site } from '../data/site';
 const href = '/contact?service=trailers';
 export const prerender = false;
-const items = await getTrailers();
+const [items, own] = await Promise.all([getTrailers(), getSitePhotos()]);
+const hero = own['trailers-hero']; // the owner's own top picture from the CRM, if he has set one
 Astro.response.headers.set('Cache-Control', LISTING_CACHE);
 ---
 <Base title={t.title} description={`${t.intro} ${t.text}`}>
-  <PageHero kicker="Trailers" title={t.h1} intro={t.intro} photo="truck-trailer" pos="50% 50%" posMobile="26% 50%" tall stack cta={t.cta} href={href} />
+  <PageHero kicker="Trailers" title={t.h1} intro={t.intro} photo={hero ?? 'truck-trailer'} pos="50% 50%" posMobile={hero ? undefined : '26% 50%'} tall stack={!hero} cta={t.cta} href={href} />
   <section class="tr section">
     <div class="container tr__grid">
       <div>

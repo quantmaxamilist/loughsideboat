@@ -57,9 +57,11 @@ const services = [
           <label class="ct__field"><span class="label">{c.fields.email}</span><input name="email" type="email" autocomplete="email" required /></label>
           <label class="ct__field ct__field--full"><span class="label">{c.fields.phone}</span><input name="phone" type="tel" autocomplete="tel" /></label>
           <label class="ct__field ct__field--full"><span class="label">{c.fields.message}</span><textarea name="message" rows="6" required></textarea></label>
+          <!-- left empty by people (hidden); bots fill it in -->
+          <label class="ct__hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
           <p class="ct__err" data-form-err role="alert" hidden>Please add your name, a valid email address and a message.</p>
-          <button class="btn ct__submit" type="submit">{c.fields.submit}<Arrow /></button>
-          <p class="ct__done" data-form-done role="status" hidden>Your email app should now open with the enquiry ready to send to {site.email}.</p>
+          <button class="btn ct__submit" type="submit" data-form-btn>{c.fields.submit}<Arrow /></button>
+          <p class="ct__done" data-form-done role="status" tabindex="-1" hidden>Thanks, your enquiry has been sent. We’ll be in touch soon.</p>
         </form>
       </div>
     </div>
@@ -98,14 +100,15 @@ const services = [
   .ct__field input:focus, .ct__field textarea:focus, .ct__field select:focus { outline: 2px solid var(--blade); outline-offset: 0; border-color: var(--blade); }
   .ct__err { grid-column: 1 / -1; color: #b3261e; font-weight: 500; }
   .ct__submit { justify-self: start; }
+  .ct__submit[disabled] { opacity: 0.6; cursor: progress; }
+  .ct__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .ct__done { grid-column: 1 / -1; color: var(--blade); font-weight: 500; }
   @media (max-width: 900px) { .ct__grid { grid-template-columns: minmax(0, 1fr); } .ct__info { position: static; } }
   @media (max-width: 560px) { .ct__form { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script>
-  // Pre-tick from ?service=<slug>, ?boat=<slug> or ?trailer=<slug>. Until a form backend (e.g. Formspree) is connected,
-  // submit opens the visitor's email app with the enquiry filled in.
-  import { site } from '../data/site';
+  // Pre-tick from ?service=<slug>, ?boat=<slug> or ?trailer=<slug>. Sending posts to /api/enquiry, which saves the
+  // enquiry in the owner's CRM (and emails it to him once email is set up); the visitor stays on the page.
   const form = document.querySelector('[data-form]');
   if (form) {
     const q = new URLSearchParams(location.search);
@@ -114,18 +117,33 @@ const services = [
     const pick = (value, tick) => { const sel = form.querySelector('select[name=boat]'); if ([...sel.options].some((o) => o.value === value)) { sel.value = value; const b = form.querySelector(`input[value=${tick}]`); if (b) b.checked = true; } };
     if (boat) pick(boat, 'buying');
     if (trailer) pick(`trailer:${trailer}`, 'trailers');
-    form.addEventListener('submit', (e) => {
+    const err = form.querySelector('[data-form-err]'), done = form.querySelector('[data-form-done]'), btn = form.querySelector('[data-form-btn]');
+    const fail = (msg) => { err.textContent = msg; err.hidden = false; };
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const f = new FormData(form); const err = form.querySelector('[data-form-err]');
-      const ok = String(f.get('name')).trim() && /.+@.+\..+/.test(String(f.get('email'))) && String(f.get('message')).trim();
-      err.hidden = !!ok; if (!ok) return;
+      const f = new FormData(form);
+      err.hidden = true; done.hidden = true;
+      const ok = String(f.get('name')).trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(f.get('email')).trim()) && String(f.get('message')).trim();
+      if (!ok) return fail('Please add your name, a valid email address and a message.');
       const sel = form.querySelector('select[name=boat]');
-      const lines = [
-        `Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Phone: ${f.get('phone') || '-'}`,
-        `Interested in: ${f.getAll('service').join(', ') || '-'}`, `${sel.value.startsWith('trailer:') ? 'Trailer' : 'Boat'}: ${sel.value ? sel.options[sel.selectedIndex].text : '-'}`, '', String(f.get('message')),
-      ];
-      location.href = `mailto:${site.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(lines.join('\n'))}`;
-      form.querySelector('[data-form-done]').hidden = false;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/enquiry', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: f.get('name'), email: f.get('email'), phone: f.get('phone'), message: f.get('message'), website: f.get('website'),
+            interests: f.getAll('service'), item: sel.value ? sel.options[sel.selectedIndex].text : '',
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) return fail(data.message || 'Sorry, that didn’t send. Please try again, or give us a call.');
+        form.reset();
+        done.hidden = false; done.focus();
+      } catch {
+        fail('Sorry, that didn’t send. Please check your connection and try again, or give us a call.');
+      } finally {
+        btn.disabled = false;
+      }
     });
   }
 </script>

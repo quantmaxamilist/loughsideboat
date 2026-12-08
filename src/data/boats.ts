@@ -4,7 +4,8 @@
 // Emoji section markers from the old posts are dropped; section headings kept.
 
 // A photo is either a key in photos.json (built-in images) or a ready-made remote image from the CRM.
-export type PhotoRef = string | { src: string; srcset: string; w: number; h: number };
+// `wm`: the CRM baked the owner's logo into it (see the lightbox in ListingPage for why that matters).
+export type PhotoRef = string | { src: string; srcset: string; w: number; h: number; wm?: boolean };
 
 export type Boat = {
   slug: string;

@@ -2,9 +2,10 @@
 // One service (Detailing or Servicing) on the combined Services page. Copy is each old page's own, unchanged.
 import Photo from '../site/Photo.astro';
 import Arrow from '../site/Arrow.astro';
+import type { PhotoRef } from '../../data/boats';
 interface Props {
   id: string; kicker: string; h2: string; intro: string; cta: string; boxes: string[]; whyTitle: string; why: string[];
-  photo: string; photoAlt: string; photoPos?: string; band: { title: string; text: string }; tone?: 'white' | 'mist'; flip?: boolean; wide?: boolean;
+  photo: PhotoRef; photoAlt: string; // a built-in photo name, or one the owner uploaded in the CRM photoPos?: string; band: { title: string; text: string }; tone?: 'white' | 'mist'; flip?: boolean; wide?: boolean;
 }
 const p = Astro.props;
 const href = `/contact?service=${p.id}`;

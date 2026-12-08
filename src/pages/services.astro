@@ -5,18 +5,25 @@ import PageHero from '../components/site/PageHero.astro';
 import ServiceBlock from '../components/services/ServiceBlock.astro';
 import EnquiryBand from '../components/site/EnquiryBand.astro';
 import { services as s, detailing as d, servicing as v, home } from '../data/site';
+import { getSitePhotos, LISTING_CACHE } from '../data/crm';
+// On demand so pictures the owner changes in the CRM ("Website photos") show without a rebuild; empty slots keep
+// the built-in pictures and their framing.
+export const prerender = false;
+const own = await getSitePhotos();
+Astro.response.headers.set('Cache-Control', LISTING_CACHE);
+const hero = own['services-hero'], det = own['detailing-photo'], ser = own['servicing-photo'];
 ---
 <Base title={s.title} description={`${d.h1}: ${d.intro} ${v.h1}: ${v.intro}.`}>
-  <PageHero kicker="Detailing & Servicing" title={s.h1} intro={s.intro} photo="cruiser-dusk" pos="50% 47%" posMobile="60% 50%" tall cta="Send an Enquiry" href="/contact">
+  <PageHero kicker="Detailing & Servicing" title={s.h1} intro={s.intro} photo={hero ?? 'cruiser-dusk'} pos={hero ? undefined : '50% 47%'} posMobile={hero ? undefined : '60% 50%'} tall cta="Send an Enquiry" href="/contact">
     <nav class="svj" aria-label="On this page">
       <a href="#detailing">Detailing</a>
       <a href="#servicing">Servicing</a>
     </nav>
   </PageHero>
   <ServiceBlock id="detailing" kicker="Detailing" h2={d.h1} intro={d.intro} cta={d.cta} boxes={d.boxes} whyTitle={d.whyTitle} why={d.why}
-    photo="wakeboat" photoAlt="Wakeboat with a tower on the lough" photoPos="50% 35%" band={d.band} />
+    photo={det ?? 'wakeboat'} photoAlt={det ? '' : 'Wakeboat with a tower on the lough'} photoPos={det ? undefined : '50% 35%'} band={d.band} />
   <ServiceBlock id="servicing" kicker="Servicing" h2={v.h1} intro={`${v.intro}.`} cta={v.cta} boxes={v.boxes} whyTitle={v.whyTitle} why={v.why}
-    photo="cuddy" photoAlt="Sports cruiser on the lough in front of lakeside houses" band={{ title: v.band.title, text: `${v.band.text}.` }} tone="mist" flip wide />
+    photo={ser ?? 'cuddy'} photoAlt={ser ? '' : 'Sports cruiser on the lough in front of lakeside houses'} band={{ title: v.band.title, text: `${v.band.text}.` }} tone="mist" flip wide />
   <EnquiryBand title={home.ready.title} text={home.ready.text} />
 </Base>
 <style>
