@@ -19,6 +19,9 @@ export const site = {
   intro: 'Independent boat brokerage, detailing and servicing in Fermanagh.',
   footerLine: 'Boat Brokerage and Services in Fermanagh',
   email: 'info@loughsideboatsales.co.uk',
+  // Web3Forms access key for the contact form (public by design: it only lets the form send to the inbox set in the
+  // Web3Forms account, and Web3Forms' free plan only accepts submissions sent from the visitor's browser).
+  web3formsKey: '756795b4-3bb4-42f2-b548-8bc9f32a1c98',
   phone: { display: '07745 682988', tel: '+447745682988', who: 'Jonny' },
   phones: [
     { who: 'Jonny', display: '07745 682988', tel: '+447745682988' },
